@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Onion Garden — 칭찬 양파 키우기</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="header-top">
+        <div class="logo">onion<em>garden</em></div>
+        <div class="badge">GROWING</div>
+      </div>
+      <div class="header-sub">칭찬으로 키우고, 다 자라면 진짜로 배송됩니다</div>
+    </div>
+
+    <div class="onion-zone">
+      <div class="onion-frame">
+        <svg id="onionSvg" width="80" height="100" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
+          <g id="g-seed">
+            <ellipse cx="40" cy="78" rx="14" ry="9" fill="#c8a067"/>
+            <ellipse cx="40" cy="76" rx="8" ry="5" fill="#d4b07a"/>
+            <line x1="40" y1="67" x2="40" y2="52" stroke="#6aaa5e" stroke-width="2.5" stroke-linecap="round"/>
+          </g>
+          <g id="g-sprout" style="display:none">
+            <ellipse cx="40" cy="82" rx="18" ry="11" fill="#a8c480"/>
+            <line x1="40" y1="71" x2="40" y2="48" stroke="#5a9a4e" stroke-width="3" stroke-linecap="round"/>
+            <path d="M40 58 Q27 44 30 34 Q39 52 40 58" fill="#6eb862"/>
+            <path d="M40 55 Q53 41 50 31 Q41 49 40 55" fill="#6eb862" opacity="0.8"/>
+          </g>
+          <g id="g-onion" style="display:none">
+            <ellipse cx="40" cy="72" rx="28" ry="30" fill="#b8cc78"/>
+            <ellipse cx="30" cy="60" rx="7" ry="5" fill="white" opacity="0.18"/>
+            <line x1="40" y1="44" x2="40" y2="28" stroke="#5a9a4e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M40 36 Q28 24 30 14 Q39 30 40 36" fill="#6eb862"/>
+            <path d="M40 34 Q52 22 50 12 Q41 28 40 34" fill="#6eb862" opacity="0.8"/>
+            <path d="M20 96 Q14 104 13 110 M29 99 Q25 107 26 113 M40 100 Q40 110 41 115 M51 99 Q55 107 54 113 M60 96 Q66 104 67 110" stroke="#8b6914" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          </g>
+          <g id="g-full" style="display:none">
+            <ellipse cx="40" cy="68" rx="34" ry="38" fill="#98c040"/>
+            <ellipse cx="28" cy="54" rx="9" ry="6" fill="white" opacity="0.18"/>
+            <line x1="40" y1="32" x2="36" y2="14" stroke="#5a9a4e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M36 20 Q22 8 24 0 Q35 16 36 20" fill="#6eb862"/>
+            <line x1="40" y1="32" x2="46" y2="12" stroke="#5a9a4e" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M46 20 Q60 8 62 0 Q49 14 46 20" fill="#6eb862" opacity="0.8"/>
+            <path d="M14 100 Q8 110 7 116 M24 104 Q20 114 21 120 M40 106 Q40 116 41 122 M56 104 Q60 114 59 120 M66 100 Q72 110 73 116" stroke="#8b6914" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="onion-right">
+        <div class="grow-label">Growth — <span id="pct">0</span>%</div>
+        <div class="grow-track"><div class="grow-fill" id="gfill" style="width:0%"></div></div>
+        <div class="stage-name" id="stageName">Seed</div>
+        <div class="stage-sub" id="stageSub">첫 번째 말을 건네보세요</div>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat"><div class="stat-n" id="sPraise">0</div><div class="stat-l">칭찬</div></div>
+      <div class="stat"><div class="stat-n" id="sWater">0</div><div class="stat-l">물주기</div></div>
+      <div class="stat"><div class="stat-n" id="sGrow">0</div><div class="stat-l">포인트</div></div>
+    </div>
+
+    <div class="praise-zone">
+      <div class="zone-label">Message</div>
+      <div class="preset-list">
+        <button class="pbtn" onclick="praise('너는 정말 특별한 존재야')">너는 정말 특별한 존재야 <span>→</span></button>
+        <button class="pbtn" onclick="praise('오늘도 잘 버텨줘서 고마워')">오늘도 잘 버텨줘서 고마워 <span>→</span></button>
+        <button class="pbtn" onclick="praise('네 덕분에 하루가 따뜻해')">네 덕분에 하루가 따뜻해 <span>→</span></button>
+        <button class="pbtn" onclick="praise('존재 자체가 소중해')">존재 자체가 소중해 <span>→</span></button>
+      </div>
+      <div class="cinput-wrap">
+        <input class="cinput" id="ci" placeholder="직접 입력하기..." maxlength="60"/>
+        <button class="cbtn" onclick="customPraise()">전달</button>
+      </div>
+    </div>
+
+    <div class="water-zone">
+      <button class="wbtn" id="wbtn" onclick="water()">
+        <span class="wlabel"><span class="wdrop"></span>물주기 — 하루 1회</span>
+        <span>+10pt</span>
+      </button>
+    </div>
+
+    <div class="complete-zone" id="completeBanner">
+      <div class="cz-title">Your onion is <em>ready.</em></div>
+      <div class="cz-sub">보내주신 <span id="ptotal">0</span>개의 메시지와 함께<br>실제 양파가 배송됩니다</div>
+      <button class="shipbtn" onclick="ship()">배송 신청 →</button>
+    </div>
+
+    <div class="feed-zone">
+      <div class="zone-label">Messages sent</div>
+      <div class="feed-list" id="feed"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
