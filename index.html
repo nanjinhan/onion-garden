@@ -3,102 +3,172 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Onion Garden — 칭찬 양파 키우기</title>
+  <title>Garden — 나만의 작은 정원</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="style.css"/>
 </head>
 <body>
-  <div class="app">
-    <div class="header">
-      <div class="header-top">
-        <div class="logo">onion<em>garden</em></div>
-        <div class="badge">GROWING</div>
-      </div>
-      <div class="header-sub">칭찬으로 키우고, 다 자라면 진짜로 배송됩니다</div>
-    </div>
 
-    <div class="onion-zone">
-      <div class="onion-frame">
-        <svg id="onionSvg" width="80" height="100" viewBox="0 0 80 100" xmlns="http://www.w3.org/2000/svg">
-          <g id="g-seed">
-            <ellipse cx="40" cy="78" rx="14" ry="9" fill="#c8a067"/>
-            <ellipse cx="40" cy="76" rx="8" ry="5" fill="#d4b07a"/>
-            <line x1="40" y1="67" x2="40" y2="52" stroke="#6aaa5e" stroke-width="2.5" stroke-linecap="round"/>
-          </g>
-          <g id="g-sprout" style="display:none">
-            <ellipse cx="40" cy="82" rx="18" ry="11" fill="#a8c480"/>
-            <line x1="40" y1="71" x2="40" y2="48" stroke="#5a9a4e" stroke-width="3" stroke-linecap="round"/>
-            <path d="M40 58 Q27 44 30 34 Q39 52 40 58" fill="#6eb862"/>
-            <path d="M40 55 Q53 41 50 31 Q41 49 40 55" fill="#6eb862" opacity="0.8"/>
-          </g>
-          <g id="g-onion" style="display:none">
-            <ellipse cx="40" cy="72" rx="28" ry="30" fill="#b8cc78"/>
-            <ellipse cx="30" cy="60" rx="7" ry="5" fill="white" opacity="0.18"/>
-            <line x1="40" y1="44" x2="40" y2="28" stroke="#5a9a4e" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M40 36 Q28 24 30 14 Q39 30 40 36" fill="#6eb862"/>
-            <path d="M40 34 Q52 22 50 12 Q41 28 40 34" fill="#6eb862" opacity="0.8"/>
-            <path d="M20 96 Q14 104 13 110 M29 99 Q25 107 26 113 M40 100 Q40 110 41 115 M51 99 Q55 107 54 113 M60 96 Q66 104 67 110" stroke="#8b6914" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-          </g>
-          <g id="g-full" style="display:none">
-            <ellipse cx="40" cy="68" rx="34" ry="38" fill="#98c040"/>
-            <ellipse cx="28" cy="54" rx="9" ry="6" fill="white" opacity="0.18"/>
-            <line x1="40" y1="32" x2="36" y2="14" stroke="#5a9a4e" stroke-width="4" stroke-linecap="round"/>
-            <path d="M36 20 Q22 8 24 0 Q35 16 36 20" fill="#6eb862"/>
-            <line x1="40" y1="32" x2="46" y2="12" stroke="#5a9a4e" stroke-width="3.5" stroke-linecap="round"/>
-            <path d="M46 20 Q60 8 62 0 Q49 14 46 20" fill="#6eb862" opacity="0.8"/>
-            <path d="M14 100 Q8 110 7 116 M24 104 Q20 114 21 120 M40 106 Q40 116 41 122 M56 104 Q60 114 59 120 M66 100 Q72 110 73 116" stroke="#8b6914" stroke-width="2" fill="none" stroke-linecap="round"/>
-          </g>
-        </svg>
-      </div>
-      <div class="onion-right">
-        <div class="grow-label">Growth — <span id="pct">0</span>%</div>
-        <div class="grow-track"><div class="grow-fill" id="gfill" style="width:0%"></div></div>
-        <div class="stage-name" id="stageName">Seed</div>
-        <div class="stage-sub" id="stageSub">첫 번째 말을 건네보세요</div>
-      </div>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">garden<em>.</em></div>
+    <div class="header-right">
+      <div class="streak-badge" id="streakBadge">🔥 <span id="streakCount">0</span></div>
+      <div class="level-badge">Lv.<span id="playerLevel">1</span></div>
     </div>
+  </header>
 
-    <div class="stats-row">
-      <div class="stat"><div class="stat-n" id="sPraise">0</div><div class="stat-l">칭찬</div></div>
-      <div class="stat"><div class="stat-n" id="sWater">0</div><div class="stat-l">물주기</div></div>
-      <div class="stat"><div class="stat-n" id="sGrow">0</div><div class="stat-l">포인트</div></div>
-    </div>
+  <!-- Screens -->
+  <main class="main">
 
-    <div class="praise-zone">
-      <div class="zone-label">Message</div>
-      <div class="preset-list">
-        <button class="pbtn" onclick="praise('너는 정말 특별한 존재야')">너는 정말 특별한 존재야 <span>→</span></button>
-        <button class="pbtn" onclick="praise('오늘도 잘 버텨줘서 고마워')">오늘도 잘 버텨줘서 고마워 <span>→</span></button>
-        <button class="pbtn" onclick="praise('네 덕분에 하루가 따뜻해')">네 덕분에 하루가 따뜻해 <span>→</span></button>
-        <button class="pbtn" onclick="praise('존재 자체가 소중해')">존재 자체가 소중해 <span>→</span></button>
+    <!-- ── Screen: Grow ── -->
+    <div class="screen active" id="screenGrow">
+
+      <!-- Growing state -->
+      <div id="growContent">
+        <div class="plant-card" id="plantCard">
+          <span class="plant-emoji" id="plantEmoji">🌱</span>
+          <span class="plant-card-name" id="plantCardName"></span>
+        </div>
+
+        <div class="plant-message" id="plantMessage">말을 건네면 성장해요 💬</div>
+
+        <div class="growth-wrap">
+          <div class="growth-top">
+            <span class="stage-label" id="stageLabel">Seed</span>
+            <span class="growth-pct"><span id="growPct">0</span>%</span>
+          </div>
+          <div class="growth-bar"><div class="growth-fill" id="growFill"></div></div>
+        </div>
+
+        <div class="mini-stats">
+          <div class="ms"><span id="mPraise">0</span><small>칭찬</small></div>
+          <div class="ms-div"></div>
+          <div class="ms"><span id="mWater">0</span><small>물주기</small></div>
+          <div class="ms-div"></div>
+          <div class="ms"><span id="mDays">0</span><small>함께한 날</small></div>
+        </div>
+
+        <div class="actions">
+          <div class="presets">
+            <button class="pbtn" onclick="doPraise('잘하고 있어')">잘하고 있어</button>
+            <button class="pbtn" onclick="doPraise('오늘도 수고했어')">오늘도 수고했어</button>
+            <button class="pbtn" onclick="doPraise('넌 소중한 존재야')">넌 소중한 존재야</button>
+            <button class="pbtn" onclick="doPraise('그냥 좋아')">그냥 좋아</button>
+          </div>
+          <div class="custom-row">
+            <input id="customInput" class="custom-input" placeholder="직접 입력..." maxlength="50"/>
+            <button class="send-btn" onclick="doCustomPraise()">전달</button>
+          </div>
+          <button class="water-btn" id="waterBtn" onclick="doWater()">💧 물주기 +10pt</button>
+          <button class="harvest-btn" id="harvestBtn" onclick="harvest()" style="display:none">🌾 수확하기</button>
+        </div>
       </div>
-      <div class="cinput-wrap">
-        <input class="cinput" id="ci" placeholder="직접 입력하기..." maxlength="60"/>
-        <button class="cbtn" onclick="customPraise()">전달</button>
+
+      <!-- No plant state -->
+      <div id="noPlant" style="display:none" class="empty-screen">
+        <div class="empty-big">🌱</div>
+        <div class="empty-title">심을 씨앗이 없어요</div>
+        <div class="empty-sub">씨앗 탭에서 오늘의 씨앗을 받아보세요</div>
+        <button class="goto-btn" onclick="switchTab('seeds')">씨앗 보러가기 →</button>
       </div>
     </div>
 
-    <div class="water-zone">
-      <button class="wbtn" id="wbtn" onclick="water()">
-        <span class="wlabel"><span class="wdrop"></span>물주기 — 하루 1회</span>
-        <span>+10pt</span>
-      </button>
+    <!-- ── Screen: Garden ── -->
+    <div class="screen" id="screenGarden">
+      <div class="screen-header">
+        <div class="screen-title">내 정원</div>
+        <div class="screen-sub" id="gardenCount">수확한 작물 0개</div>
+      </div>
+      <div class="garden-grid" id="gardenGrid"></div>
+      <div class="empty-screen" id="gardenEmpty">
+        <div class="empty-big">🏡</div>
+        <div class="empty-title">아직 수확한 작물이 없어요</div>
+        <div class="empty-sub">첫 작물을 키워보세요</div>
+      </div>
     </div>
 
-    <div class="complete-zone" id="completeBanner">
-      <div class="cz-title">Your onion is <em>ready.</em></div>
-      <div class="cz-sub">보내주신 <span id="ptotal">0</span>개의 메시지와 함께<br>실제 양파가 배송됩니다</div>
-      <button class="shipbtn" onclick="ship()">배송 신청 →</button>
+    <!-- ── Screen: Encyclopedia ── -->
+    <div class="screen" id="screenEnc">
+      <div class="screen-header">
+        <div class="screen-title">도감</div>
+        <div class="screen-sub" id="encCount">0 / 12 발견</div>
+      </div>
+      <div class="enc-grid" id="encGrid"></div>
     </div>
 
-    <div class="feed-zone">
-      <div class="zone-label">Messages sent</div>
-      <div class="feed-list" id="feed"></div>
+    <!-- ── Screen: Seeds ── -->
+    <div class="screen" id="screenSeeds">
+      <div class="screen-header">
+        <div class="screen-title">씨앗 창고</div>
+        <div class="screen-sub">매일 접속하면 씨앗을 받아요</div>
+      </div>
+      <button class="daily-btn" id="dailySeedBtn" onclick="claimDaily()">🌅 오늘의 씨앗 받기</button>
+      <div class="seed-grid" id="seedInventory"></div>
+      <div class="empty-screen" id="seedEmpty">
+        <div class="empty-big">🌰</div>
+        <div class="empty-title">씨앗이 없어요</div>
+        <div class="empty-sub">매일 접속하면 씨앗을 받을 수 있어요</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="grow" onclick="switchTab('grow')">
+      <span class="nav-icon">🌿</span>
+      <span class="nav-label">키우기</span>
+    </button>
+    <button class="nav-btn" data-tab="garden" onclick="switchTab('garden')">
+      <span class="nav-icon">🏡</span>
+      <span class="nav-label">정원</span>
+    </button>
+    <button class="nav-btn" data-tab="enc" onclick="switchTab('enc')">
+      <span class="nav-icon">📖</span>
+      <span class="nav-label">도감</span>
+    </button>
+    <button class="nav-btn" data-tab="seeds" onclick="switchTab('seeds')">
+      <span class="nav-icon">🌰</span>
+      <span class="nav-label">씨앗</span>
+      <span class="nav-badge" id="seedBadge"></span>
+    </button>
+  </nav>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Modal: Seed Opening -->
+  <div class="overlay" id="seedModal" style="display:none" onclick="handleOverlayClick(event,'seedModal')">
+    <div class="modal">
+      <div class="seed-anim-wrap" id="seedAnimWrap">
+        <span class="seed-anim-emoji" id="seedAnimEmoji">🌰</span>
+      </div>
+      <div class="seed-result" id="seedResult" style="display:none">
+        <div class="sr-emoji" id="srEmoji"></div>
+        <div class="sr-name" id="srName"></div>
+        <div class="sr-rarity" id="srRarity"></div>
+        <div class="sr-hint" id="srHint"></div>
+        <div class="sr-btns">
+          <button class="sr-plant-btn" onclick="plantFromModal()">지금 심기 🌱</button>
+          <button class="sr-later-btn" onclick="closeSeedModal()">나중에</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <!-- Modal: Harvest -->
+  <div class="overlay" id="harvestModal" style="display:none">
+    <div class="modal harvest-modal">
+      <div class="hm-emoji" id="hmEmoji"></div>
+      <div class="hm-title">수확했어요!</div>
+      <div class="hm-sub" id="hmSub"></div>
+      <div class="hm-exp">+<span id="hmExp">0</span> exp</div>
+      <button class="hm-confirm-btn" onclick="confirmHarvest()">정원에 보관하기 ✓</button>
+    </div>
+  </div>
+
   <script src="app.js"></script>
 </body>
 </html>
