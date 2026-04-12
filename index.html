@@ -10,165 +10,200 @@
 </head>
 <body>
 
-  <!-- Header -->
-  <header class="header">
-    <div class="logo">garden<em>.</em></div>
-    <div class="header-right">
-      <div class="streak-badge" id="streakBadge">🔥 <span id="streakCount">0</span></div>
-      <div class="level-badge">Lv.<span id="playerLevel">1</span></div>
-    </div>
-  </header>
+<header class="header">
+  <div class="logo">garden<em>.</em></div>
+  <div class="header-right">
+    <div class="coin-badge">🪙 <span id="coinCount">50</span></div>
+    <div class="streak-badge">🔥 <span id="streakCount">0</span></div>
+    <div class="level-badge">Lv.<span id="playerLevel">1</span></div>
+  </div>
+</header>
 
-  <!-- Screens -->
-  <main class="main">
+<main class="main">
 
-    <!-- ── Screen: Grow ── -->
-    <div class="screen active" id="screenGrow">
-
-      <!-- Growing state -->
-      <div id="growContent">
-        <div class="plant-card" id="plantCard">
-          <span class="plant-emoji" id="plantEmoji">🌱</span>
-          <span class="plant-card-name" id="plantCardName"></span>
-        </div>
-
-        <div class="plant-message" id="plantMessage">말을 건네면 성장해요 💬</div>
-
-        <div class="growth-wrap">
-          <div class="growth-top">
-            <span class="stage-label" id="stageLabel">Seed</span>
-            <span class="growth-pct"><span id="growPct">0</span>%</span>
-          </div>
-          <div class="growth-bar"><div class="growth-fill" id="growFill"></div></div>
-        </div>
-
-        <div class="mini-stats">
-          <div class="ms"><span id="mPraise">0</span><small>칭찬</small></div>
-          <div class="ms-div"></div>
-          <div class="ms"><span id="mWater">0</span><small>물주기</small></div>
-          <div class="ms-div"></div>
-          <div class="ms"><span id="mDays">0</span><small>함께한 날</small></div>
-        </div>
-
-        <div class="actions">
-          <div class="presets">
-            <button class="pbtn" onclick="doPraise('잘하고 있어')">잘하고 있어</button>
-            <button class="pbtn" onclick="doPraise('오늘도 수고했어')">오늘도 수고했어</button>
-            <button class="pbtn" onclick="doPraise('넌 소중한 존재야')">넌 소중한 존재야</button>
-            <button class="pbtn" onclick="doPraise('그냥 좋아')">그냥 좋아</button>
-          </div>
-          <div class="custom-row">
-            <input id="customInput" class="custom-input" placeholder="직접 입력..." maxlength="50"/>
-            <button class="send-btn" onclick="doCustomPraise()">전달</button>
-          </div>
-          <button class="water-btn" id="waterBtn" onclick="doWater()">💧 물주기 +10pt</button>
-          <button class="harvest-btn" id="harvestBtn" onclick="harvest()" style="display:none">🌾 수확하기</button>
-        </div>
+  <!-- ── 키우기 ── -->
+  <div class="screen active" id="screenGrow">
+    <div id="growContent">
+      <div class="plant-card">
+        <span class="plant-emoji" id="plantEmoji">🌱</span>
+        <span class="plant-card-name" id="plantCardName"></span>
       </div>
-
-      <!-- No plant state -->
-      <div id="noPlant" style="display:none" class="empty-screen">
-        <div class="empty-big">🌱</div>
-        <div class="empty-title">심을 씨앗이 없어요</div>
-        <div class="empty-sub">씨앗 탭에서 오늘의 씨앗을 받아보세요</div>
-        <button class="goto-btn" onclick="switchTab('seeds')">씨앗 보러가기 →</button>
+      <div class="plant-message" id="plantMessage">말을 건네면 성장해요 💬</div>
+      <div class="growth-wrap">
+        <div class="growth-top">
+          <span class="stage-label" id="stageLabel">Seed</span>
+          <span class="growth-pct"><span id="growPct">0</span>%</span>
+        </div>
+        <div class="growth-bar"><div class="growth-fill" id="growFill"></div></div>
+      </div>
+      <div class="mini-stats">
+        <div class="ms"><span id="mPraise">0</span><small>칭찬</small></div>
+        <div class="ms-div"></div>
+        <div class="ms"><span id="mWater">0</span><small>물주기</small></div>
+        <div class="ms-div"></div>
+        <div class="ms"><span id="mDays">0</span><small>함께한 날</small></div>
+      </div>
+      <div class="actions">
+        <div class="presets">
+          <button class="pbtn" onclick="doPraise('잘하고 있어')">잘하고 있어</button>
+          <button class="pbtn" onclick="doPraise('오늘도 수고했어')">오늘도 수고했어</button>
+          <button class="pbtn" onclick="doPraise('넌 소중한 존재야')">넌 소중한 존재야</button>
+          <button class="pbtn" onclick="doPraise('그냥 좋아')">그냥 좋아</button>
+        </div>
+        <div class="custom-row">
+          <input id="customInput" class="custom-input" placeholder="직접 입력..." maxlength="50"/>
+          <button class="send-btn" onclick="doCustomPraise()">전달</button>
+        </div>
+        <button class="water-btn" id="waterBtn" onclick="doWater()">💧 물주기 +10pt</button>
+        <button class="harvest-btn" id="harvestBtn" onclick="harvest()" style="display:none">🌾 수확하기</button>
       </div>
     </div>
+    <div id="noPlant" style="display:none" class="empty-screen">
+      <div class="empty-big">🌱</div>
+      <div class="empty-title">심을 씨앗이 없어요</div>
+      <div class="empty-sub">상점에서 씨앗을 구입하거나<br>매일 접속해서 씨앗을 받아보세요</div>
+      <button class="goto-btn" onclick="switchTab('shop')">상점 가기 →</button>
+    </div>
+  </div>
 
-    <!-- ── Screen: Garden ── -->
-    <div class="screen" id="screenGarden">
-      <div class="screen-header">
+  <!-- ── 창고 ── -->
+  <div class="screen" id="screenInventory">
+    <div class="screen-header">
+      <div class="screen-title">창고</div>
+      <div class="screen-sub" id="invCount">아이템 0개</div>
+    </div>
+    <div class="filter-tabs">
+      <button class="ftab active" data-filter="all" onclick="setInvFilter('all')">전체</button>
+      <button class="ftab" data-filter="plant" onclick="setInvFilter('plant')">작물</button>
+      <button class="ftab" data-filter="dish" onclick="setInvFilter('dish')">요리</button>
+    </div>
+    <div id="invList"></div>
+    <div class="empty-screen" id="invEmpty">
+      <div class="empty-big">🧺</div>
+      <div class="empty-title">창고가 비어있어요</div>
+      <div class="empty-sub">작물을 수확하면 여기에 쌓여요</div>
+    </div>
+  </div>
+
+  <!-- ── 요리 ── -->
+  <div class="screen" id="screenKitchen">
+    <div class="screen-header">
+      <div class="screen-title">요리</div>
+      <div class="screen-sub">재료를 조합하면 더 비싸게 팔 수 있어요</div>
+    </div>
+    <div id="recipeList"></div>
+  </div>
+
+  <!-- ── 정원 ── -->
+  <div class="screen" id="screenGarden">
+    <div class="garden-header-row">
+      <div>
         <div class="screen-title">내 정원</div>
-        <div class="screen-sub" id="gardenCount">수확한 작물 0개</div>
+        <div class="screen-sub" id="gardenSub">0개 전시 중</div>
       </div>
-      <div class="garden-grid" id="gardenGrid"></div>
-      <div class="empty-screen" id="gardenEmpty">
-        <div class="empty-big">🏡</div>
-        <div class="empty-title">아직 수확한 작물이 없어요</div>
-        <div class="empty-sub">첫 작물을 키워보세요</div>
-      </div>
+      <button class="edit-btn" id="editBtn" onclick="toggleEdit()">편집</button>
     </div>
+    <div class="garden-grid" id="gardenGrid"></div>
+    <div class="section-label" style="margin-top:24px;margin-bottom:10px">도감</div>
+    <div class="enc-grid" id="encGrid"></div>
+  </div>
 
-    <!-- ── Screen: Encyclopedia ── -->
-    <div class="screen" id="screenEnc">
-      <div class="screen-header">
-        <div class="screen-title">도감</div>
-        <div class="screen-sub" id="encCount">0 / 12 발견</div>
-      </div>
-      <div class="enc-grid" id="encGrid"></div>
+  <!-- ── 상점 ── -->
+  <div class="screen" id="screenShop">
+    <div class="screen-header">
+      <div class="screen-title">상점</div>
+      <div class="screen-sub">🪙 <span id="shopCoins">50</span>코인 보유</div>
     </div>
+    <button class="daily-btn" id="dailyBtn" onclick="claimDaily()">🌅 오늘의 씨앗 받기</button>
+    <div class="section-label">보유 씨앗</div>
+    <div class="seed-owned" id="seedOwned"></div>
+    <div class="section-label">씨앗 구매</div>
+    <div class="seed-buy-list" id="seedBuyList"></div>
+    <div class="section-label">데코 구매</div>
+    <div class="deco-grid" id="decoGrid"></div>
+  </div>
 
-    <!-- ── Screen: Seeds ── -->
-    <div class="screen" id="screenSeeds">
-      <div class="screen-header">
-        <div class="screen-title">씨앗 창고</div>
-        <div class="screen-sub">매일 접속하면 씨앗을 받아요</div>
-      </div>
-      <button class="daily-btn" id="dailySeedBtn" onclick="claimDaily()">🌅 오늘의 씨앗 받기</button>
-      <div class="seed-grid" id="seedInventory"></div>
-      <div class="empty-screen" id="seedEmpty">
-        <div class="empty-big">🌰</div>
-        <div class="empty-title">씨앗이 없어요</div>
-        <div class="empty-sub">매일 접속하면 씨앗을 받을 수 있어요</div>
-      </div>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="grow" onclick="switchTab('grow')">
+    <span class="nav-icon">🌿</span><span class="nav-label">키우기</span>
+  </button>
+  <button class="nav-btn" data-tab="inventory" onclick="switchTab('inventory')">
+    <span class="nav-icon">🧺</span><span class="nav-label">창고</span>
+    <span class="nav-badge" id="invBadge"></span>
+  </button>
+  <button class="nav-btn" data-tab="kitchen" onclick="switchTab('kitchen')">
+    <span class="nav-icon">🍳</span><span class="nav-label">요리</span>
+  </button>
+  <button class="nav-btn" data-tab="garden" onclick="switchTab('garden')">
+    <span class="nav-icon">🏡</span><span class="nav-label">정원</span>
+  </button>
+  <button class="nav-btn" data-tab="shop" onclick="switchTab('shop')">
+    <span class="nav-icon">🏪</span><span class="nav-label">상점</span>
+    <span class="nav-badge" id="shopBadge"></span>
+  </button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<!-- Modal: Seed Opening -->
+<div class="overlay" id="seedModal" style="display:none" onclick="handleOverlayClick(event,'seedModal')">
+  <div class="modal">
+    <div id="seedAnimWrap">
+      <span class="seed-anim-emoji" id="seedAnimEmoji">🌰</span>
     </div>
-
-  </main>
-
-  <!-- Bottom Nav -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-tab="grow" onclick="switchTab('grow')">
-      <span class="nav-icon">🌿</span>
-      <span class="nav-label">키우기</span>
-    </button>
-    <button class="nav-btn" data-tab="garden" onclick="switchTab('garden')">
-      <span class="nav-icon">🏡</span>
-      <span class="nav-label">정원</span>
-    </button>
-    <button class="nav-btn" data-tab="enc" onclick="switchTab('enc')">
-      <span class="nav-icon">📖</span>
-      <span class="nav-label">도감</span>
-    </button>
-    <button class="nav-btn" data-tab="seeds" onclick="switchTab('seeds')">
-      <span class="nav-icon">🌰</span>
-      <span class="nav-label">씨앗</span>
-      <span class="nav-badge" id="seedBadge"></span>
-    </button>
-  </nav>
-
-  <!-- Toast -->
-  <div class="toast" id="toast"></div>
-
-  <!-- Modal: Seed Opening -->
-  <div class="overlay" id="seedModal" style="display:none" onclick="handleOverlayClick(event,'seedModal')">
-    <div class="modal">
-      <div class="seed-anim-wrap" id="seedAnimWrap">
-        <span class="seed-anim-emoji" id="seedAnimEmoji">🌰</span>
-      </div>
-      <div class="seed-result" id="seedResult" style="display:none">
-        <div class="sr-emoji" id="srEmoji"></div>
-        <div class="sr-name" id="srName"></div>
-        <div class="sr-rarity" id="srRarity"></div>
-        <div class="sr-hint" id="srHint"></div>
-        <div class="sr-btns">
-          <button class="sr-plant-btn" onclick="plantFromModal()">지금 심기 🌱</button>
-          <button class="sr-later-btn" onclick="closeSeedModal()">나중에</button>
-        </div>
+    <div id="seedResult" style="display:none">
+      <div class="sr-emoji" id="srEmoji"></div>
+      <div class="sr-name" id="srName"></div>
+      <div class="sr-rarity" id="srRarity"></div>
+      <div class="sr-hint" id="srHint"></div>
+      <div class="sr-btns">
+        <button class="sr-plant-btn" onclick="plantFromModal()">지금 심기 🌱</button>
+        <button class="sr-later-btn" onclick="closeSeedModal()">나중에</button>
       </div>
     </div>
   </div>
+</div>
 
-  <!-- Modal: Harvest -->
-  <div class="overlay" id="harvestModal" style="display:none">
-    <div class="modal harvest-modal">
-      <div class="hm-emoji" id="hmEmoji"></div>
-      <div class="hm-title">수확했어요!</div>
-      <div class="hm-sub" id="hmSub"></div>
-      <div class="hm-exp">+<span id="hmExp">0</span> exp</div>
-      <button class="hm-confirm-btn" onclick="confirmHarvest()">정원에 보관하기 ✓</button>
+<!-- Modal: Harvest -->
+<div class="overlay" id="harvestModal" style="display:none">
+  <div class="modal">
+    <div class="hm-emoji" id="hmEmoji"></div>
+    <div class="hm-title">수확했어요!</div>
+    <div class="hm-sub" id="hmSub"></div>
+    <div class="hm-price-row">판매가 <strong id="hmPrice">0</strong>코인</div>
+    <div class="hm-exp">+<span id="hmExp">0</span> exp</div>
+    <div class="hm-btns">
+      <button class="hm-sell-btn" onclick="sellOnHarvest()">지금 판매 🪙</button>
+      <button class="hm-keep-btn" onclick="confirmHarvest()">창고에 보관</button>
     </div>
   </div>
+</div>
 
-  <script src="app.js"></script>
+<!-- Modal: Cook Result -->
+<div class="overlay" id="cookModal" style="display:none">
+  <div class="modal">
+    <div class="cook-emoji" id="cookEmoji"></div>
+    <div class="cook-name" id="cookName"></div>
+    <div class="cook-desc" id="cookDesc"></div>
+    <div class="hm-price-row">판매가 <strong id="cookPrice">0</strong>코인</div>
+    <div class="sr-btns" style="margin-top:20px">
+      <button class="sr-plant-btn" onclick="sellCookedNow()">지금 판매 🪙</button>
+      <button class="sr-later-btn" onclick="keepCooked()">창고에 보관</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: Place Picker -->
+<div class="overlay" id="placeModal" style="display:none" onclick="handleOverlayClick(event,'placeModal')">
+  <div class="modal place-modal">
+    <div class="place-title">전시할 아이템 선택</div>
+    <div class="place-list" id="placeList"></div>
+    <button class="sr-later-btn" style="margin-top:10px;width:100%" onclick="closePlaceModal()">취소</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
 </body>
 </html>
