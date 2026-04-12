@@ -342,4 +342,64 @@ html, body { height: 100%; background: var(--bg); font-family: 'DM Sans', sans-s
 .pi-name  { font-size: 14px; font-weight: 600; flex: 1; }
 .pi-type  { font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 2px 7px; border-radius: 99px; background: var(--bg); color: var(--text2); }
 
+/* ── Loading Screen ── */
+.loading-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.loading-screen.hide {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.04);
+}
+
+.loading-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 0;
+  text-align: center;
+}
+
+.loading-plants {
+  display: flex; gap: 6px; margin-bottom: 20px; align-items: flex-end; height: 64px;
+}
+.lp {
+  font-size: 36px; display: inline-block; line-height: 1;
+  animation: lpBounce 1.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+.lp1 { animation-delay: 0s;    font-size: 28px; }
+.lp2 { animation-delay: 0.2s;  font-size: 40px; }
+.lp3 { animation-delay: 0.4s;  font-size: 32px; }
+
+@keyframes lpBounce {
+  0%, 100% { transform: translateY(0) scale(1); }
+  30%       { transform: translateY(-14px) scale(1.12); }
+  55%       { transform: translateY(-4px) scale(0.96); }
+  70%       { transform: translateY(-8px) scale(1.04); }
+}
+
+.loading-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px; letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+.loading-logo em { font-style: italic; color: var(--green); }
+
+.loading-msg {
+  font-size: 13px; color: var(--text2); margin-bottom: 20px;
+  height: 18px; transition: opacity 0.3s;
+}
+
+.loading-bar-wrap {
+  width: 160px; height: 4px; background: var(--border);
+  border-radius: 99px; overflow: hidden;
+}
+.loading-bar-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--green-mid), var(--green));
+  border-radius: 99px;
+  transition: width 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+
 @media (prefers-color-scheme: dark) { body { background: var(--bg); color-scheme: light; } }

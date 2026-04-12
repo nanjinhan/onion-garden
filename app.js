@@ -804,6 +804,38 @@ function closeSeedModal() {
   if (document.querySelector('[data-tab="shop"]').classList.contains('active')) renderShop();
 }
 
+// ── LOADING SCREEN ────────────────────────
+function runLoading(onDone) {
+  const screen  = document.getElementById('loadingScreen');
+  const bar     = document.getElementById('loadingBar');
+  const msg     = document.getElementById('loadingMsg');
+  const msgs    = ['정원을 준비하는 중...', '씨앗을 깨우는 중...', '물을 주는 중...', '곧 만나요 🌿'];
+  let step = 0;
+
+  const steps = [
+    { pct: 20,  delay: 120 },
+    { pct: 50,  delay: 280 },
+    { pct: 75,  delay: 200 },
+    { pct: 100, delay: 250 },
+  ];
+
+  function next() {
+    if (step >= steps.length) {
+      setTimeout(() => {
+        screen.classList.add('hide');
+        setTimeout(onDone, 620);
+      }, 300);
+      return;
+    }
+    const s = steps[step];
+    bar.style.width = s.pct + '%';
+    msg.textContent = msgs[step] || '';
+    step++;
+    setTimeout(next, s.delay + 100);
+  }
+  next();
+}
+
 // ── INPUT ─────────────────────────────────
 document.getElementById('customInput').addEventListener('keydown', e => {
   if (e.key === 'Enter') doCustomPraise();
@@ -821,6 +853,8 @@ if (!state.seeds.common && !state.seeds.uncommon && !state.seeds.rare &&
   save();
 }
 
-renderHeader();
-renderGrow();
-updateInvBadge();
+runLoading(() => {
+  renderHeader();
+  renderGrow();
+  updateInvBadge();
+});
